@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liquid Dye Button</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+        --page-soft: rgba(243, 241, 236, 0.28);
+        --page-panel: #141416;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: #1c1c1f;
+      }
+
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .cell {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 420px;
+        padding: 2.5rem 1.5rem;
+        background: var(--page-bg);
+      }
+
+      .cell:nth-child(even) {
+        background: var(--page-panel);
+      }
+
+      .label {
+        position: absolute;
+        top: 1.1rem;
+        left: 1.25rem;
+        margin: 0;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .mount {
+        width: min(100%, 560px);
+        height: 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Hover · Drag · Click</p>
+
+    <div class="grid">
+      <div class="cell">
+        <p class="label">Full color</p>
+        <div class="mount" id="mount-full"></div>
+      </div>
+      <div class="cell">
+        <p class="label">Gradient dye</p>
+        <div class="mount" id="mount-gradient"></div>
+      </div>
+      <div class="cell">
+        <p class="label">Mono dye</p>
+        <div class="mount" id="mount-mono"></div>
+      </div>
+      <div class="cell">
+        <p class="label">Soft pour</p>
+        <div class="mount" id="mount-soft"></div>
+      </div>
+      <div class="cell">
+        <p class="label">Strong stir</p>
+        <div class="mount" id="mount-stir"></div>
+      </div>
+    </div>
+
+    <script src="./liquid-dye-button.js"></script>
+    <script>
+      const shared = {
+        background: "#0b0b0c",
+        textColor: "#0b0b0c",
+        buttonWidth: 420,
+        buttonHeight: 140,
+        radius: 100,
+        font: { fontFamily: "DM Sans", fontWeight: 600 },
+      };
+
+      createLiquidDyeButton("#mount-full", {
+        ...shared,
+        label: "HOVER ME",
+        colors: {
+          mode: "gradient",
+          dye: "#FF3D8B",
+          dyes: ["#FF3D8B", "#FFB03B", "#8B5CFF", "#22D3C5"],
+          base: "#3E78ED",
+        },
+        response: { pour: 6, stir: 6, swirl: 7, ripple: 6, wobble: 5, letters: 6 },
+      });
+
+      createLiquidDyeButton("#mount-gradient", {
+        ...shared,
+        label: "SIGN IN",
+        colors: {
+          mode: "gradient",
+          dye: "#f3f1ec",
+          dyes: ["#f3f1ec", "#c8c8c8", "#8a8a8a", "#e8e8e8"],
+          base: "#d4d4d4",
+        },
+      });
+
+      createLiquidDyeButton("#mount-mono", {
+        ...shared,
+        label: "SIGN UP",
+        colors: {
+          mode: "mono",
+          dye: "#f3f1ec",
+          dyes: ["#f3f1ec"],
+          base: "#bdbdbd",
+        },
+      });
+
+      createLiquidDyeButton("#mount-soft", {
+        ...shared,
+        label: "SUBSCRIBE",
+        fade: 4.5,
+        colors: {
+          mode: "gradient",
+          dye: "#e8e8e8",
+          dyes: ["#fafafa", "#a3a3a3", "#d4d4d4"],
+          base: "#cfcfcf",
+        },
+        response: { pour: 3, stir: 3, swirl: 4, ripple: 4, wobble: 6 },
+      });
+
+      createLiquidDyeButton("#mount-stir", {
+        ...shared,
+        label: "GET ACCESS",
+        colors: {
+          mode: "gradient",
+          dye: "#ffffff",
+          dyes: ["#ffffff", "#9a9a9a", "#e4e4e4", "#6f6f6f"],
+          base: "#c8c8c8",
+        },
+        response: { pour: 7, stir: 8, swirl: 8, ripple: 6, wobble: 5, letters: 7 },
+      });
+    </script>
+  </body>
+</html>
